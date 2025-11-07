@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KipG Motivational Quotes Embed</title>
+<style>
+  body {
+    background-color: #0d0d0d;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px; /* compact height for Notion embed */
+    margin: 0;
+    padding: 10px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #39ff14;
+    color: #f9d342;
+    overflow: hidden;
+  }
+  #quote {
+    font-size: 1.1em;
+    line-height: 1.4em;
+    opacity: 1;
+    transition: opacity 0.8s ease, color 0.8s ease;
+  }
+</style>
+</head>
+<body>
+
+<div id="quote">“Discipline beats motivation.”</div>
+
+<script>
+const quotes = [
+  "Discipline beats motivation.",
+  "Build. Learn. Evolve.",
+  "Small steps every day lead to big results.",
+  "Code, create, and conquer.",
+  "Consistency is your superpower.",
+  "Learn fast, apply faster.",
+  "Failure is feedback, not defeat.",
+  "Your future self will thank you.",
+  "Focus on progress, not perfection.",
+  "Turn ideas into action."
+];
+
+const colors = ["#39ff14", "#f9d342", "#ff6f61", "#00ffff", "#ffb347"];
+
+function nextQuote() {
+  const quoteDiv = document.getElementById("quote");
+  quoteDiv.style.opacity = 0;
+  setTimeout(() => {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    quoteDiv.textContent = quotes[randomIndex];
+    quoteDiv.style.color = randomColor;
+    quoteDiv.style.opacity = 1;
+  }, 800);
+}
+
+// Auto-refresh every 12 seconds
+setInterval(nextQuote, 12000);
+</script>
+
+</body>
+</html>
+
